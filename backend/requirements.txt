@@ -1,0 +1,22 @@
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Google Gemini (embeddings + chat)
+google-generativeai==0.8.3
+
+# Pinecone vector database
+pinecone==5.4.2
+
+# Google Drive API
+google-api-python-client==2.154.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.1
+
+# Settings management
+pydantic-settings==2.7.0
+pydantic==2.10.4
+python-dotenv==1.0.1
+
+# HTTP client (for async requests)
+httpx==0.28.1

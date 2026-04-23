@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma__get_screenshot",
+      "mcp__figma__get_metadata",
+      "Bash(python *)",
+      "Bash(grep -oE 'id=\"[0-9:]+\".* name=\"[^\"]{10,100}\"' \"C:\\\\Users\\\\diego\\\\.claude\\\\projects\\\\C--Users-diego-gali-oracle\\\\113b1111-1191-4aba-96cf-551fcced2c5c\\\\tool-results\\\\mcp-figma-get_metadata-1776863409729.txt\")",
+      "Bash(read id *)",
+      "Bash(perl -ne 'while \\(/id=\"\\([0-9:]+\\)\"[^>]*name=\"\\([^\"]*\\)\"[^>]*width=\"\\([^\"]*\\)\"[^>]*height=\"\\([^\"]*\\)\"[^>]*>\\\\s*<frame/g\\) { print \"$1|$2|W:$3 H:$4\\\\n\" if \\($3 > 350 && $3 < 500 && $4 > 800 && $4 < 1000\\); }' \"C:\\\\Users\\\\diego\\\\.claude\\\\projects\\\\C--Users-diego-gali-oracle\\\\113b1111-1191-4aba-96cf-551fcced2c5c\\\\tool-results\\\\mcp-figma-get_metadata-1776863409729.txt\")",
+      "Bash(grep -oE 'frame id=\"[0-9:]+\".{0,200}?width=\"[0-9.]+\".{0,100}?height=\"[0-9.]+\"' \"C:\\\\Users\\\\diego\\\\.claude\\\\projects\\\\C--Users-diego-gali-oracle\\\\113b1111-1191-4aba-96cf-551fcced2c5c\\\\tool-results\\\\mcp-figma-get_metadata-1776863409729.txt\")",
+      "Bash(grep -oP 'name=\"\\\\K[^\"]{5,80}' \"C:\\\\Users\\\\diego\\\\.claude\\\\projects\\\\C--Users-diego-gali-oracle\\\\113b1111-1191-4aba-96cf-551fcced2c5c\\\\tool-results\\\\mcp-figma-get_metadata-1776863409729.txt\")",
+      "Bash(npx tsc *)",
+      "Bash(conda --version)",
+      "Bash(where conda *)",
+      "Bash(python3)",
+      "Bash(grep -v '^$')",
+      "PowerShell($content = Get-Content -Raw \"C:\\\\Users\\\\diego\\\\.claude\\\\projects\\\\C--Users-diego-gali-oracle\\\\a0fa767b-8fe1-48a2-8b0a-dd35447a5987\\\\tool-results\\\\mcp-figma-get_metadata-1776939108709.txt\"; $elementTypes = [regex]::Matches\\($content, '<\\(\\\\w+\\)\\\\s+id='\\) | ForEach-Object { $_.Groups[1].Value } | Group-Object | Select-Object Name, Count; $elementTypes | Sort-Object Count -Descending)"
+    ]
+  }
+}
