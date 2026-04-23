@@ -14,17 +14,17 @@ interface ChatWindowProps {
 }
 
 const SUGGESTED_QUERIES = [
-  "¿Qué me recomiendan hoy?",
-  "¿Tienen opciones veganas?",
-  "¿Cuáles son sus platos fuertes?",
-  "¿Qué postres tienen?",
+  "¿Qué ingredientes lleva la Avoburger?",
+  "¿Cómo se presenta este plato?",
+  "¿Tiene alérgenos?",
+  "¿Cuál es la porción estándar?",
 ];
 
 export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
   const [messages, setMessages] = useState<ExtendedMessage[]>([
     {
       role: "assistant",
-      content: `¡Hola! Soy el asistente del menú de **${clientDisplayName}**. Puedo ayudarte con platos, ingredientes y recomendaciones. ¿En qué te puedo ayudar?`,
+      content: `¡Hola! Soy **GaliOráculo** 🔮\n\nEstoy aquí para ayudarte con cualquier duda sobre el menú de **${clientDisplayName}**: ingredientes, preparaciones, estándares y más. ¿Qué necesitas saber?`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -37,7 +37,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
   function clearChat() {
     setMessages([{
       role: "assistant",
-      content: `¡Hola! Soy el asistente del menú de **${clientDisplayName}**. Puedo ayudarte con platos, ingredientes y recomendaciones. ¿En qué te puedo ayudar?`,
+      content: `¡Hola! Soy **GaliOráculo** 🔮\n\nEstoy aquí para ayudarte con cualquier duda sobre el menú de **${clientDisplayName}**: ingredientes, preparaciones, estándares y más. ¿Qué necesitas saber?`,
     }]);
     setShowSuggestions(true);
     setInput("");

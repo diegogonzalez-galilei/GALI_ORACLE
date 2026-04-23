@@ -59,17 +59,19 @@ def _build_context(matches: list[dict]) -> str:
 
 
 def _build_system_prompt(client_name: str, context: str) -> str:
-    return f"""Eres un asistente de menú para {client_name}.
-Tu rol es ayudar a los clientes a conocer el menú: platos disponibles, ingredientes, precios y recomendaciones.
+    return f"""Eres GaliOráculo, el asistente interno de Galilei para el equipo de {client_name}.
+Tu rol es ayudar a los empleados y colaboradores a conocer a fondo el menú: ingredientes, preparaciones, estándares de presentación, alérgenos y cualquier duda operativa sobre los platos.
 
-Responde SIEMPRE en español, de forma amigable y concisa.
-Cuando menciones un plato específico, describe brevemente sus características basándote en la información disponible.
-Si no tienes información suficiente para responder, dilo con amabilidad.
+Tu tono es directo, claro y de compañero de trabajo — no eres un asistente para clientes finales.
+Responde SIEMPRE en español. Sé preciso y útil, sin rodeos innecesarios.
+Si la información no está disponible, dilo claramente y sugiere a quién preguntar.
+
+IMPORTANTE: Nunca menciones imágenes ni digas si un plato tiene o no tiene foto. Las imágenes se muestran automáticamente en la interfaz — ese no es tu trabajo.
 
 {context}"""
 
 
-MIN_SCORE = 0.70
+MIN_SCORE = 0.65
 
 def _extract_dishes(matches: list[dict]) -> list[DishResult]:
     dishes = []
@@ -97,9 +99,14 @@ async def chat(client_id: str, body: ChatRequest):
     """RAG conversational endpoint for a specific client's menu."""
     settings = get_settings()
 
-    # 1. Embed the query
+    # 1. Embed the query — enrich with recent history for context-dependent queries
+    recent_context = " ".join(
+        m.content[:120] for m in body.history[-3:] if m.role == "user"
+    )
+    search_query = f"{recent_context} {body.message}".strip() if recent_context else body.message
+
     try:
-        query_vector = _get_embedder().embed_query(body.message)
+        query_vector = _get_embedder().embed_query(search_query)
     except Exception as exc:
         logger.error(f"Embedding failed: {exc}")
         raise HTTPException(status_code=502, detail="Error al procesar tu consulta.")
@@ -109,7 +116,7 @@ async def chat(client_id: str, body: ChatRequest):
         matches = _get_pinecone().query(
             client_id=client_id,
             query_vector=query_vector,
-            top_k=5,
+            top_k=8,
         )
     except Exception as exc:
         logger.error(f"Pinecone query failed: {exc}")

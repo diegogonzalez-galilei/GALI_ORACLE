@@ -25,7 +25,7 @@ export default async function OraclePage({ params }: OraclePageProps) {
 
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-widest leading-none mb-0.5" style={{ color: "var(--gali-text-muted)" }}>
-            Menú Asistente
+            GaliOráculo
           </p>
           <h1 className="text-sm font-bold text-white leading-tight truncate">{displayName}</h1>
         </div>
