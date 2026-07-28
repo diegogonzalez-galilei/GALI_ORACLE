@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageBubble } from "./MessageBubble";
-import { sendChatMessage, type ChatMessage, type DishResult } from "@/lib/api";
+import { sendChatMessage, type ChatMessage, type Citation, type DishResult } from "@/lib/api";
 
 interface ExtendedMessage extends ChatMessage {
   dishes?: DishResult[];
+  citations?: Citation[];
 }
 
 interface ChatWindowProps {
@@ -24,7 +25,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
   const [messages, setMessages] = useState<ExtendedMessage[]>([
     {
       role: "assistant",
-      content: `¡Hola! Soy **GaliOráculo** 🔮\n\nEstoy aquí para ayudarte con cualquier duda sobre el menú de **${clientDisplayName}**: ingredientes, preparaciones, estándares y más. ¿Qué necesitas saber?`,
+      content: `¡Hola! Soy **GaliOráculo**.\n\nEstoy aquí para ayudarte con el menú y los manuales de **${clientDisplayName}**: ingredientes, preparaciones, protocolos y más. Cada respuesta trae su fuente. ¿Qué necesitas saber?`,
     },
   ]);
   const [input, setInput] = useState("");
@@ -37,7 +38,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
   function clearChat() {
     setMessages([{
       role: "assistant",
-      content: `¡Hola! Soy **GaliOráculo** 🔮\n\nEstoy aquí para ayudarte con cualquier duda sobre el menú de **${clientDisplayName}**: ingredientes, preparaciones, estándares y más. ¿Qué necesitas saber?`,
+      content: `¡Hola! Soy **GaliOráculo**.\n\nEstoy aquí para ayudarte con el menú y los manuales de **${clientDisplayName}**: ingredientes, preparaciones, protocolos y más. Cada respuesta trae su fuente. ¿Qué necesitas saber?`,
     }]);
     setShowSuggestions(true);
     setInput("");
@@ -64,7 +65,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
       const response = await sendChatMessage(clientId, text, history);
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: response.reply, dishes: response.dishes },
+        { role: "assistant", content: response.reply, dishes: response.dishes, citations: response.citations },
       ]);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Error desconocido";
@@ -83,7 +84,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
       <div className="flex-1 overflow-y-auto px-3 py-4">
         <div className="flex flex-col gap-3">
           {messages.map((msg, i) => (
-            <MessageBubble key={i} message={msg} dishes={msg.dishes} />
+            <MessageBubble key={i} message={msg} dishes={msg.dishes} citations={msg.citations} />
           ))}
 
           {showSuggestions && messages.length === 1 && (
@@ -174,7 +175,7 @@ export function ChatWindow({ clientId, clientDisplayName }: ChatWindowProps) {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Pregunta sobre el menú..."
+            placeholder="Pregunta sobre el menú o los manuales…"
             disabled={loading}
             className="flex-1 rounded-full px-4 py-3 text-sm outline-none transition disabled:opacity-40"
             style={{

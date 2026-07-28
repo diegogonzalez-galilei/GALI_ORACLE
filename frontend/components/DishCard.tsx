@@ -25,7 +25,12 @@ export function DishCard({ dish }: DishCardProps) {
         {imgSrc ? (
           <Image src={imgSrc} alt={dish.dish_name} fill className="object-cover" unoptimized />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-3xl">🍽️</div>
+          <div className="flex h-full w-full items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gali-text-muted)" strokeWidth="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </div>
         )}
       </div>
 
@@ -42,8 +47,14 @@ export function DishCard({ dish }: DishCardProps) {
         >
           {dish.dish_name}
         </p>
-        <p className="mt-0.5 text-xs truncate" style={{ color: "var(--gali-text-muted)" }}>
-          {dish.category}
+        <p className="mt-0.5 flex items-center gap-1 text-xs truncate" style={{ color: "var(--gali-text-muted)" }}>
+          <span className="truncate">{dish.category}</span>
+          {dish.price && (
+            <>
+              <span>·</span>
+              <span className="flex-shrink-0 mono-num">{dish.price}</span>
+            </>
+          )}
         </p>
 
         {/* Description — shown on expand */}

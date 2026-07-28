@@ -20,7 +20,9 @@ export default async function OraclePage({ params }: OraclePageProps) {
           className="flex h-9 w-9 items-center justify-center rounded-full flex-shrink-0"
           style={{ background: "var(--gali-green)" }}
         >
-          <span className="text-base">🍽️</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A0B0C" aria-hidden="true">
+            <path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4L12 2z" />
+          </svg>
         </div>
 
         <div className="min-w-0 flex-1">

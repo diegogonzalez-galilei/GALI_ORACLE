@@ -28,6 +28,17 @@ class Settings(BaseSettings):
     port: int = 8000
     log_level: str = "INFO"
 
+    # Storage
+    sqlite_path: str = "./data/codex.db"
+    uploads_dir: str = "./data/uploads"
+
+    # Question generation
+    gemini_questions_model: str = "gemini-3.1-pro-preview"
+
+    # Topic map (TOC extraction is an easy task — the pro/thinking model takes
+    # minutes on it and the UI looks frozen; flash does it in seconds)
+    gemini_topics_model: str = "gemini-2.5-flash"
+
 
 @lru_cache
 def get_settings() -> Settings:

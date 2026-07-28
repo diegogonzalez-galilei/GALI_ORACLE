@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "codex-backend",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "uvicorn", "backend.api.main:app", "--port", "8000"],
+      "cwd": "C:\\Users\\diego\\sandboxes\\Gali_Content\\Context\\gali_oracle",
+      "port": 8000
+    },
+    {
+      "name": "codex-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "C:\\Users\\diego\\sandboxes\\Gali_Content\\Context\\gali_oracle\\frontend",
+      "port": 3000
+    }
+  ]
+}

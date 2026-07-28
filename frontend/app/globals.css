@@ -1,42 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  /* Galilei design tokens */
-  --gali-bg: #0d0d0d;
-  --gali-surface: #1a1a1a;
-  --gali-surface-2: #242424;
-  --gali-border: #2a2a2a;
-  --gali-text: #ffffff;
-  --gali-text-muted: #888888;
-  --gali-green: #c8ff00;
-  --gali-green-dark: #a8d900;
-  --gali-cyan: #22d3ee;
+  /* GaliGreen ramp */
+  --g-brand: #B3F131;
+  --g-600: #A5EF0A;
+  --g-700: #8CCC04;
+  --g-800: #71A800;
+  --g-900: #567F00;
 
-  --background: var(--gali-bg);
-  --foreground: var(--gali-text);
+  /* Neutralverse */
+  --neutral-00: #0A0B0C;
+  --neutral-01: #0E1012;
+  --neutral-02: #171A1E;
+  --neutral-03: #292F36;
+  --neutral-04: #3D444C;
+  --neutral-05: #58606C;
+  --neutral-06: #8B939E;
+  --neutral-07: #C7CCD4;
+  --neutral-08: #F0F2F5;
+  --neutral-09: #FFFFFF;
+
+  /* Semantic text */
+  --text-primary: var(--neutral-08);
+  --text-secondary: var(--neutral-07);
+  --text-tertiary: var(--neutral-06);
+  --text-muted: var(--neutral-06);
+  --white: var(--neutral-09);
+
+  /* Alpha ladder */
+  --g-a05: rgba(179, 241, 49, 0.05);
+  --g-a08: rgba(179, 241, 49, 0.08);
+  --g-a12: rgba(179, 241, 49, 0.12);
+  --g-a20: rgba(179, 241, 49, 0.20);
+  --g-a30: rgba(179, 241, 49, 0.30);
+  --n09-a05: rgba(255, 255, 255, 0.05);
+  --n09-a08: rgba(255, 255, 255, 0.08);
+  --n09-a12: rgba(255, 255, 255, 0.12);
+  --n09-a20: rgba(255, 255, 255, 0.20);
+  --border: var(--n09-a08);
+
+  /* Feedback */
+  --success: #22C55E;
+  --success-a12: rgba(34, 197, 94, 0.12);
+  --warning: #ECCF07;
+  --warning-a12: rgba(236, 207, 7, 0.12);
+  --alert: #F69554;
+  --alert-a12: rgba(246, 149, 84, 0.12);
+  --error: #FB7E7E;
+  --error-a12: rgba(251, 126, 126, 0.12);
+
+  /* Legacy aliases (chat components) */
+  --gali-bg: var(--neutral-00);
+  --gali-surface: var(--neutral-01);
+  --gali-surface-2: var(--neutral-02);
+  --gali-border: var(--n09-a08);
+  --gali-text: var(--text-primary);
+  --gali-text-muted: var(--text-muted);
+  --gali-green: var(--g-brand);
+  --gali-green-dark: var(--g-700);
+  --gali-cyan: #73C8E8;
+
+  --background: var(--neutral-00);
+  --foreground: var(--text-primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
 }
 
 body {
-  background: var(--gali-bg);
-  color: var(--gali-text);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--neutral-00);
+  color: var(--text-primary);
+  font-family: var(--font-body), sans-serif;
+  font-size: 16px;
+  line-height: 160%;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), sans-serif;
+  color: var(--white);
+}
+h1 { font-weight: 700; font-size: 40px; line-height: 115%; letter-spacing: -0.01em; }
+h2 { font-weight: 700; font-size: 36px; line-height: 115%; letter-spacing: -0.01em; }
+h3 { font-weight: 600; font-size: 24px; line-height: 115%; letter-spacing: -0.01em; }
+h4 { font-family: var(--font-body), sans-serif; font-weight: 500; font-size: 20px; line-height: 130%; color: var(--white); }
+
+.kicker {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 130%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mono-num {
+  font-family: var(--font-body), sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Scrollbar dark styling */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: var(--gali-bg); }
-::-webkit-scrollbar-thumb { background: var(--gali-border); border-radius: 4px; }
+::-webkit-scrollbar-track { background: var(--neutral-00); }
+::-webkit-scrollbar-thumb { background: var(--neutral-03); border-radius: 4px; }
 
-/* Hide scrollbar for carousel */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Safe area bottom padding */
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }

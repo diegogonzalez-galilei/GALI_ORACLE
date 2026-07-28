@@ -20,12 +20,23 @@ class DishResult(BaseModel):
     subcategory: str
     img_file_id: str = ""
     description: str = ""
+    price: str = ""
     score: float
+
+
+class Citation(BaseModel):
+    marker: str            # "S1"
+    source_id: str
+    source_title: str
+    passage: str           # exact retrieved text the claim is grounded on
+    page: Optional[int] = None
+    kind: str = "doc"      # "doc" | "dish"
 
 
 class ChatResponse(BaseModel):
     reply: str
     dishes: list[DishResult] = []
+    citations: list[Citation] = []
 
 
 # --- Ingestion ---

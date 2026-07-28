@@ -3,6 +3,9 @@
 credentials/
 *.json.secret
 
+# Datos de clientes (SQLite del Codex, fuentes subidas)
+data/
+
 # Python
 __pycache__/
 *.pyc
@@ -14,6 +17,9 @@ venv/
 # Node
 frontend/node_modules/
 frontend/.next/
+
+# Logs de los procesos locales (uvicorn / next dev)
+*.log
 
 # OS
 .DS_Store

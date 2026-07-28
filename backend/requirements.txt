@@ -20,3 +20,12 @@ python-dotenv==1.0.1
 
 # HTTP client (for async requests)
 httpx==0.28.1
+
+# Document text extraction
+pypdf==5.1.0
+python-docx==1.1.2
+openpyxl==3.1.5
+xlrd==2.0.1
+
+# Multipart uploads
+python-multipart==0.0.20

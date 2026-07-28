@@ -41,7 +41,24 @@ def _needs_update(existing_meta: dict | None, dish: DishFiles) -> bool:
     return stored_txt != dish.txt_modified or stored_img != dish.img_modified
 
 
-def _build_metadata(dish: DishFiles, description: str = "") -> dict:
+# Only these fields ever get exposed as the dish "description" — never the
+# raw txt blob, which also carries the shared "Adiciones" modifier list
+# (near-identical across every dish) and leaked into every citation/card.
+_TXT_LABELS = ("Producto", "Precio", "Desc", "Adiciones", "Img")
+
+
+def _parse_dish_txt(text: str) -> dict[str, str]:
+    """Extract labeled fields (Producto/Precio/Desc/Adiciones/Img) from a scraper .txt file."""
+    fields: dict[str, str] = {}
+    for line in text.splitlines():
+        key, sep, val = line.partition(":")
+        key = key.strip()
+        if sep and key in _TXT_LABELS:
+            fields[key] = val.strip()
+    return fields
+
+
+def _build_metadata(dish: DishFiles, description: str = "", price: str = "") -> dict:
     return {
         "client_id": dish.client_id,
         "client_name": dish.client_name,
@@ -51,6 +68,7 @@ def _build_metadata(dish: DishFiles, description: str = "") -> dict:
         "dish_slug": dish.dish_slug,
         "img_file_id": dish.img_file_id or "",
         "description": description[:1500],
+        "price": price,
         "txt_modified": dish.txt_modified or "",
         "img_modified": dish.img_modified or "",
     }
@@ -133,8 +151,14 @@ def run_pipeline(client_id: str | None = None, force: bool = False) -> dict:
                 if text_content and image_bytes:
                     combined_vector = embedder.embed_text_and_image(text_content, image_bytes)
 
-                # Upsert into Pinecone
-                metadata = _build_metadata(dish, description=text_content or "")
+                # Upsert into Pinecone — description/price come from the parsed
+                # txt fields only, never the raw file (see _parse_dish_txt).
+                parsed_txt = _parse_dish_txt(text_content) if text_content else {}
+                metadata = _build_metadata(
+                    dish,
+                    description=parsed_txt.get("Desc", ""),
+                    price=parsed_txt.get("Precio", ""),
+                )
                 pinecone.upsert_dish(
                     client_id=dish.client_id,
                     dish_slug=dish.dish_slug,
